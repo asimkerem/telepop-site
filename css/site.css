@@ -298,11 +298,15 @@ pre {
 	body { font-size: 16px; }
 	.ic { padding: 0 16px; }
 	.ust .ic { height: 58px; gap: 10px; }
-	.marka span { display: none; }
+	/* Telefonda "TELEPOP" yazısı görünmez ama ekran okuyucu yine okur (bağlantının adı). */
+	.marka span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	.marka { flex-shrink: 0; }
+	.marka img { width: 32px; height: 32px; border-radius: 8px; }
 	.baglantilar { margin-left: 0; margin-right: auto; }
 	.baglantilar a { padding: 8px 7px; font-size: 12px; }
-	/* Telefonda üst çubuğa dört bağlantı sığmıyor: Destek orada yalnızca geniş ekranda; telefonda ana sayfadaki kartta ve alt bilgide. */
-	.baglantilar a.genis { display: none; }
+	/* Telefonda dört bağlantı ve dil seçimi birden sığsın diye "Ana Sayfa" yazısı yerine soldaki logo ana sayfayı açar
+	   (Destek telefonda da üstte görünsün; kullanıcı, 29 Kasım: "telefondan girdiğimde destek kısmını göremiyorum"). */
+	.baglantilar a.ev { display: none; }
 	.karsilama { padding-top: 40px; }
 	.uygulama-simgesi { width: 92px; height: 92px; border-radius: 22px; }
 	.yakinda { padding: 11px 16px; font-size: 12px; }
@@ -316,9 +320,19 @@ pre {
 }
 
 @media (max-width: 400px) {
-	.marka { display: none; }
-	.baglantilar a { padding: 8px 6px; font-size: 11.5px; }
+	.marka img { width: 30px; height: 30px; }
+	.baglantilar a { padding: 8px 5px; font-size: 11.5px; }
 	.dil-secimi button { padding: 6px 9px; }
+}
+
+/* En dar telefonlar (320 genişlik): logo, üç bağlantı ve dil seçimi yine tek satırda. */
+@media (max-width: 345px) {
+	.ust .ic { gap: 6px; }
+	.marka img { width: 26px; height: 26px; border-radius: 7px; }
+	.baglantilar { gap: 0; }
+	.baglantilar a { padding: 8px 4px; font-size: 10.5px; }
+	.dil-secimi { gap: 4px; }
+	.dil-secimi button { padding: 5px 7px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
